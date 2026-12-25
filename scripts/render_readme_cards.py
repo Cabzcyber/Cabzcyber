@@ -165,7 +165,7 @@ def hero():
 <rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
 <g class="f" {d(0)}>
   <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{ESPRESSO}"/>
-  <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">FULL STACK DEVELOPER · 3RD YEAR BSIT @ USTP</text>
+  <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">FULL STACK DEVELOPER · WEBSITE &amp; SHOPIFY</text>
 </g>
 <text class="r" {d(0.15)} x="44" y="182" font-family="{SERIF}" font-size="96" letter-spacing="-2" fill="{INK}">Luke</text>
 <text class="r" {d(0.3)} x="44" y="274" font-family="{SERIF}" font-style="italic" font-size="96" letter-spacing="-2" fill="url(#shine)">Cabatingan</text>
@@ -327,7 +327,7 @@ def activity(data):
 REPO_W, REPO_H = 880 / 3 - 8, 176
 REPOS = [
     ("happyfamilyclinic", "Medical clinic & maternal management system built for birthing homes and midwives.", "TypeScript", ESPRESSO),
-    ("pickarryrespo", "Mobile delivery & pasundo/pasugo platform — USTP Systemwide Pitching qualifier.", "PostgreSQL", TAUPE),
+    ("pickarryrespo", "Mobile delivery & pasundo/pasugo platform — Systemwide Pitching competition qualifier.", "PostgreSQL", TAUPE),
     ("angelscross", "Mobile-first one-link pastry order portal digitizing family business operations.", "TypeScript", GOLD),
 ]
 
