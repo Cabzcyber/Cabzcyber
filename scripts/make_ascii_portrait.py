@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Convert Luke's portrait image into a 180x96 ASCII portrait SVG (luke-ascii.svg)."""
+"""Convert Luke's portrait image into a 1:1 180x96 ASCII portrait SVG (luke-ascii.svg)."""
 import os
 from html import escape
 import numpy as np
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
@@ -13,23 +13,34 @@ OUT_SVG = os.path.join(ROOT, "luke-ascii.svg")
 
 def generate_ascii_svg(img_path: str = DEFAULT_IMG, preview: bool = False) -> None:
     im = Image.open(img_path).convert("L")
-    w, h = im.size
+    w, h = im.size  # (4000, 6000)
 
-    # Crop tightly around head and upper shoulders
-    crop = im.crop((int(w * 0.24), int(h * 0.12), int(w * 0.76), int(h * 0.58)))
-    crop = ImageOps.autocontrast(crop, cutoff=2)
-    crop = ImageEnhance.Contrast(crop).enhance(1.35)
+    # Exact 1:1 square crop so rendering into 800x800 SVG preserves natural face proportions
+    side = int(w * 0.70)  # 2800x2800
+    left = (w - side) // 2 + int(w * 0.01)
+    top = int(h * 0.115)
+    crop = im.crop((left, top, left + side, top + side))
+
+    crop = ImageOps.autocontrast(crop, cutoff=1)
+    crop = crop.filter(ImageFilter.UnsharpMask(radius=2.0, percent=120, threshold=3))
+    crop = ImageEnhance.Contrast(crop).enhance(1.30)
 
     cols, rows = 180, 96
     small = crop.resize((cols, rows), Image.Resampling.LANCZOS)
     arr = np.array(small, dtype=np.float32)
 
-    # Soft elliptical portrait vignette so background fades cleanly into spaces
+    # Tight head + shoulders silhouette mask (eliminates dark background window frames)
     yy, xx = np.mgrid[0:rows, 0:cols]
-    nx = (xx - cols * 0.50) / (cols * 0.40)
-    ny = (yy - rows * 0.56) / (rows * 0.52)
-    dist = np.sqrt(nx**2 + ny**2)
-    mask = np.clip((dist - 0.72) / 0.28, 0.0, 1.0)
+    nx = xx / float(cols)
+    ny = yy / float(rows)
+
+    # Head & hair oval
+    d_head = np.sqrt(((nx - 0.50) / 0.215) ** 2 + ((ny - 0.42) / 0.31) ** 2)
+    # Neck & shoulders arch below chin (kept narrow to exclude background railing)
+    d_shoulders = np.sqrt(((nx - 0.50) / 0.27) ** 2 + ((ny - 0.88) / 0.20) ** 2)
+    dist = np.minimum(d_head, d_shoulders)
+
+    mask = np.clip((dist - 0.88) / 0.12, 0.0, 1.0)
     arr = arr * (1.0 - mask) + 255.0 * mask
 
     chars = "@%#*+=-:. "
@@ -38,10 +49,10 @@ def generate_ascii_svg(img_path: str = DEFAULT_IMG, preview: bool = False) -> No
         row_chars = []
         for c in range(cols):
             v = arr[r, c]
-            if v > 228:
+            if v > 218:
                 row_chars.append(" ")
             else:
-                idx = int((v / 228.0) * (len(chars) - 2))
+                idx = int((v / 218.0) * (len(chars) - 2))
                 row_chars.append(chars[max(0, min(len(chars) - 2, idx))])
         lines.append("".join(row_chars))
 

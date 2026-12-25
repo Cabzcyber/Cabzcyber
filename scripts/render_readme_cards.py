@@ -151,7 +151,7 @@ def hero():
             f'xml:space="preserve" x="20" y="{y}" fill="{INK}" font-size="7.2" '
             f'textLength="800" lengthAdjust="spacing">{txt}</text>'
         )
-    s = 0.40
+    s = 0.43
     body = f"""
 <defs>
   <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
@@ -167,8 +167,8 @@ def hero():
   <rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{ESPRESSO}"/>
   <text x="66" y="57" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">FULL STACK DEVELOPER · 3RD YEAR BSIT @ USTP</text>
 </g>
-<text class="r" {d(0.15)} x="44" y="182" font-family="{SERIF}" font-size="98" letter-spacing="-2" fill="{INK}">Luke</text>
-<text class="r" {d(0.3)} x="44" y="274" font-family="{SERIF}" font-style="italic" font-size="98" letter-spacing="-2" fill="url(#shine)">Cabatingan</text>
+<text class="r" {d(0.15)} x="44" y="182" font-family="{SERIF}" font-size="96" letter-spacing="-2" fill="{INK}">Luke</text>
+<text class="r" {d(0.3)} x="44" y="274" font-family="{SERIF}" font-style="italic" font-size="96" letter-spacing="-2" fill="url(#shine)">Cabatingan</text>
 <g class="r" {d(0.55)}>
   {text_lines(48, 330, ["I design and develop innovative software apps,", "helping businesses and agencies grow profits."], 27, f'font-family="{SANS}" font-size="18" fill="{INK_SOFT}"')}
 </g>
@@ -176,7 +176,7 @@ def hero():
   <text x="48" y="394" font-family="{MONO}" font-size="13" fill="{INK}">github.com/Cabzcyber</text>
   <text class="nu" x="216" y="394" font-family="{MONO}" font-size="13" fill="{ESPRESSO}">&#8599;</text>
 </g>
-<g transform="translate(536 48) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<g transform="translate(520 34) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
   {''.join(portrait)}
 </g>
 """
