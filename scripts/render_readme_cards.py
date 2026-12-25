@@ -151,7 +151,7 @@ def hero():
             f'xml:space="preserve" x="20" y="{y}" fill="{INK}" font-size="7.2" '
             f'textLength="800" lengthAdjust="spacing">{txt}</text>'
         )
-    s = 0.43
+    s = 0.42
     body = f"""
 <defs>
   <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
@@ -176,7 +176,7 @@ def hero():
   <text x="48" y="394" font-family="{MONO}" font-size="13" fill="{INK}">github.com/Cabzcyber</text>
   <text class="nu" x="216" y="394" font-family="{MONO}" font-size="13" fill="{ESPRESSO}">&#8599;</text>
 </g>
-<g transform="translate(520 34) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<g transform="translate(532 38) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
   {''.join(portrait)}
 </g>
 """
