@@ -326,9 +326,9 @@ def activity(data):
 # ---- 4 · repo cards -----------------------------------------------------------
 REPO_W, REPO_H = 880 / 3 - 8, 176
 REPOS = [
+    ("affiliate-video-hub", "Mobile-first affiliate video & caption hub with Google Drive MP4 streaming & Android APK.", "Astro", GOLD),
     ("happyfamilyclinic", "Medical clinic & maternal management system built for birthing homes and midwives.", "TypeScript", ESPRESSO),
     ("pickarryrespo", "Mobile delivery & pasundo/pasugo platform — Systemwide Pitching competition qualifier.", "PostgreSQL", TAUPE),
-    ("angelscross", "Mobile-first one-link pastry order portal digitizing family business operations.", "TypeScript", GOLD),
 ]
 
 
@@ -452,9 +452,9 @@ if __name__ == "__main__":
         "BUILD",
         ESPRESSO,
         CREAM,
-        "4+",
+        "5+",
         "products",
-        "HappyFamily Clinic, Pickaree Delivery, Angel's Cross, and BLYNK IoT.",
+        "Affiliate Video Hub, HappyFamily Clinic, Pickaree, Angel's Cross & IoT.",
         3.1,
         0,
     )
@@ -465,7 +465,7 @@ if __name__ == "__main__":
         PAPER,
         "15+",
         "tools",
-        "Next.js, TypeScript, React Native, PostgreSQL, Prisma, Docker, Arduino.",
+        "Next.js, Astro, React Native, Supabase, PostgreSQL, Prisma, Docker.",
         3.35,
         1,
     )
